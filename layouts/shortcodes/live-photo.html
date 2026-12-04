@@ -1,0 +1,8 @@
+{{- if not (and (.Get "photo") (.Get "video")) -}}
+    {{- errorf "live-photo 需要 photo 和 video 两个文件路径（%s）" .Position -}}
+{{- end -}}
+{{- $alt := .Get "alt" | default "" -}}
+<span class="live-photo">
+    {{- with .Get "photo" }}<img src="{{ . }}" alt="{{ $alt }}" loading="lazy">{{ end -}}
+    {{- with .Get "video" }}<video data-src="{{ . }}" muted playsinline preload="none" aria-hidden="true"></video>{{ end -}}
+    <button type="button" hidden aria-label="播放实况照片{{ with $alt }}：{{ . }}{{ end }}"><span>按住播放</span></button></span>

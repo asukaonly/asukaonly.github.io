@@ -1,0 +1,57 @@
+.photo-range {
+    display: none;
+}
+
+.photo-range ~ .post-content :is(img, .live-photo video) {
+    dynamic-range-limit: no-limit;
+}
+
+.photo-range:has(input[value="sdr"]:checked) ~ .post-content :is(img, .live-photo video) {
+    dynamic-range-limit: standard;
+}
+
+@supports (dynamic-range-limit: standard) and (dynamic-range-limit: no-limit) and selector(:has(*)) {
+    @media screen and (dynamic-range: high) {
+        .photo-range {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            margin-bottom: var(--content-gap);
+            font-size: 0.875rem;
+        }
+    }
+}
+
+#photo-range-label {
+    margin-inline-end: 6px;
+    color: var(--secondary);
+}
+
+.photo-range label {
+    position: relative;
+    cursor: pointer;
+}
+
+.photo-range input {
+    position: absolute;
+    opacity: 0;
+}
+
+.photo-range label span {
+    display: block;
+    padding: 4px 12px;
+    border: 1px solid var(--tertiary);
+    border-radius: var(--radius);
+}
+
+.photo-range input:checked + span {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: var(--theme);
+    font-weight: 600;
+}
+
+.photo-range input:focus-visible + span {
+    outline: 2px solid var(--primary);
+    outline-offset: 2px;
+}

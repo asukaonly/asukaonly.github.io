@@ -1,0 +1,7 @@
+<div class="photo-row"{{ with .Get "layout" }} data-layout="{{ . }}"{{ end }}>
+    {{- range split (trim .Inner "\r\n") "\n" }}
+        {{- with strings.TrimSpace . }}
+            <div>{{ $.Page.RenderString (dict "display" "inline") . }}</div>
+        {{- end }}
+    {{- end }}
+</div>

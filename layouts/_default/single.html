@@ -35,6 +35,13 @@
     {{- end }}
 
     {{- if .Content }}
+    {{- if .Params.hdr }}
+    <div class="photo-range" role="radiogroup" aria-labelledby="photo-range-label">
+        <span id="photo-range-label">照片显示</span>
+        <label><input type="radio" name="photo-range" value="hdr" checked><span>HDR</span></label>
+        <label><input type="radio" name="photo-range" value="sdr"><span>SDR</span></label>
+    </div>
+    {{- end }}
     <div class="post-content">
         {{- if not (.Param "disableAnchoredHeadings") }}
         {{- partial "anchored_headings.html" .Content -}}
@@ -42,6 +49,10 @@
     </div>
     {{- end }}
 
+    {{- if .HasShortcode "live-photo" }}
+    {{- $player := resources.Get "js/live-photo.js" | minify | fingerprint }}
+    <script defer src="{{ $player.RelPermalink }}"></script>
+    {{- end }}
     {{- partial "mermaid.html" . }}
     <footer class="post-footer">
         {{- $tags := .Language.Params.Taxonomies.tag | default "tags" }}

@@ -1,0 +1,60 @@
+.live-photo {
+    position: relative;
+    display: block;
+    margin-block: 1rem;
+    overflow: hidden;
+    border-radius: 4px;
+}
+
+.photo-row .live-photo,
+.post-content .live-photo > img {
+    margin: 0;
+}
+
+.live-photo > img {
+    width: 100%;
+}
+
+.live-photo > video,
+.live-photo > button {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+}
+
+.live-photo > video {
+    object-fit: cover;
+    visibility: hidden;
+}
+
+.live-photo.is-playing > video {
+    visibility: visible;
+}
+
+.live-photo > button {
+    -webkit-touch-callout: none;
+    user-select: none;
+    touch-action: manipulation;
+}
+
+.live-photo > button:focus-visible {
+    outline: 3px solid white;
+    outline-offset: -5px;
+    box-shadow: inset 0 0 0 6px #222;
+}
+
+.live-photo > button > span {
+    position: absolute;
+    top: 8px;
+    left: 8px;
+    padding: 2px 8px;
+    border-radius: 1em;
+    background: rgb(0 0 0 / 70%);
+    color: white;
+    font-size: 0.75rem;
+}
+
+.live-photo.is-playing > button > span {
+    opacity: 0;
+}
