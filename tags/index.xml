@@ -2,64 +2,64 @@
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
   <channel>
     <title>Tags on 404 NOT FOUND</title>
-    <link>https://asukaonly.github.io/tags/</link>
+    <link>https://yanliang.life/tags/</link>
     <description>Recent content in Tags on 404 NOT FOUND</description>
     <image>
       <title>404 NOT FOUND</title>
-      <url>https://asukaonly.github.io/avatar.png</url>
-      <link>https://asukaonly.github.io/avatar.png</link>
+      <url>https://yanliang.life/avatar.png</url>
+      <link>https://yanliang.life/avatar.png</link>
     </image>
     <generator>Hugo -- 0.172.0</generator>
     <language>zh-cn</language>
     <lastBuildDate>Sat, 05 Dec 2026 11:04:23 +0000</lastBuildDate>
-    <atom:link href="https://asukaonly.github.io/tags/index.xml" rel="self" type="application/rss+xml" />
+    <atom:link href="https://yanliang.life/tags/index.xml" rel="self" type="application/rss+xml" />
     <item>
       <title>Personal</title>
-      <link>https://asukaonly.github.io/tags/personal/</link>
+      <link>https://yanliang.life/tags/personal/</link>
       <pubDate>Sat, 05 Dec 2026 11:04:23 +0000</pubDate>
-      <guid>https://asukaonly.github.io/tags/personal/</guid>
+      <guid>https://yanliang.life/tags/personal/</guid>
       <description></description>
     </item>
     <item>
       <title>Program</title>
-      <link>https://asukaonly.github.io/tags/program/</link>
+      <link>https://yanliang.life/tags/program/</link>
       <pubDate>Fri, 22 May 2026 11:00:00 +0000</pubDate>
-      <guid>https://asukaonly.github.io/tags/program/</guid>
+      <guid>https://yanliang.life/tags/program/</guid>
       <description></description>
     </item>
     <item>
       <title>Agent</title>
-      <link>https://asukaonly.github.io/tags/agent/</link>
+      <link>https://yanliang.life/tags/agent/</link>
       <pubDate>Fri, 15 May 2026 00:00:00 +0000</pubDate>
-      <guid>https://asukaonly.github.io/tags/agent/</guid>
+      <guid>https://yanliang.life/tags/agent/</guid>
       <description></description>
     </item>
     <item>
       <title>Magi</title>
-      <link>https://asukaonly.github.io/tags/magi/</link>
+      <link>https://yanliang.life/tags/magi/</link>
       <pubDate>Fri, 15 May 2026 00:00:00 +0000</pubDate>
-      <guid>https://asukaonly.github.io/tags/magi/</guid>
+      <guid>https://yanliang.life/tags/magi/</guid>
       <description></description>
     </item>
     <item>
       <title>Memory</title>
-      <link>https://asukaonly.github.io/tags/memory/</link>
+      <link>https://yanliang.life/tags/memory/</link>
       <pubDate>Fri, 15 May 2026 00:00:00 +0000</pubDate>
-      <guid>https://asukaonly.github.io/tags/memory/</guid>
+      <guid>https://yanliang.life/tags/memory/</guid>
       <description></description>
     </item>
     <item>
       <title>Home</title>
-      <link>https://asukaonly.github.io/tags/home/</link>
+      <link>https://yanliang.life/tags/home/</link>
       <pubDate>Sat, 09 Aug 2025 20:09:05 +0000</pubDate>
-      <guid>https://asukaonly.github.io/tags/home/</guid>
+      <guid>https://yanliang.life/tags/home/</guid>
       <description></description>
     </item>
     <item>
       <title>Backend</title>
-      <link>https://asukaonly.github.io/tags/backend/</link>
+      <link>https://yanliang.life/tags/backend/</link>
       <pubDate>Sat, 20 Jan 2018 15:52:41 +0000</pubDate>
-      <guid>https://asukaonly.github.io/tags/backend/</guid>
+      <guid>https://yanliang.life/tags/backend/</guid>
       <description></description>
     </item>
   </channel>

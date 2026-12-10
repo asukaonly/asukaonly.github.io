@@ -2,22 +2,22 @@
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
   <channel>
     <title>Home on 404 NOT FOUND</title>
-    <link>https://asukaonly.github.io/categories/home/</link>
+    <link>https://yanliang.life/categories/home/</link>
     <description>Recent content in Home on 404 NOT FOUND</description>
     <image>
       <title>404 NOT FOUND</title>
-      <url>https://asukaonly.github.io/avatar.png</url>
-      <link>https://asukaonly.github.io/avatar.png</link>
+      <url>https://yanliang.life/avatar.png</url>
+      <link>https://yanliang.life/avatar.png</link>
     </image>
     <generator>Hugo -- 0.172.0</generator>
     <language>zh-cn</language>
     <lastBuildDate>Sat, 09 Aug 2025 20:09:05 +0000</lastBuildDate>
-    <atom:link href="https://asukaonly.github.io/categories/home/index.xml" rel="self" type="application/rss+xml" />
+    <atom:link href="https://yanliang.life/categories/home/index.xml" rel="self" type="application/rss+xml" />
     <item>
       <title>家庭网络设计方案：从理想到实践的两年演进</title>
-      <link>https://asukaonly.github.io/posts/home/%E5%AE%B6%E5%BA%AD%E6%95%B4%E4%BD%93%E7%BD%91%E7%BB%9C%E8%AE%BE%E8%AE%A1%E6%96%B9%E6%A1%88/</link>
+      <link>https://yanliang.life/posts/home/%E5%AE%B6%E5%BA%AD%E6%95%B4%E4%BD%93%E7%BD%91%E7%BB%9C%E8%AE%BE%E8%AE%A1%E6%96%B9%E6%A1%88/</link>
       <pubDate>Sat, 09 Aug 2025 20:09:05 +0000</pubDate>
-      <guid>https://asukaonly.github.io/posts/home/%E5%AE%B6%E5%BA%AD%E6%95%B4%E4%BD%93%E7%BD%91%E7%BB%9C%E8%AE%BE%E8%AE%A1%E6%96%B9%E6%A1%88/</guid>
+      <guid>https://yanliang.life/posts/home/%E5%AE%B6%E5%BA%AD%E6%95%B4%E4%BD%93%E7%BD%91%E7%BB%9C%E8%AE%BE%E8%AE%A1%E6%96%B9%E6%A1%88/</guid>
       <description>&lt;h1 id=&#34;前言&#34;&gt;前言&lt;/h1&gt;
 &lt;p&gt;早在毕业后的租房时期，我就时常期待拥有自己的家后要如何改造家庭网络。每次看到网上博主分享内网万兆传输、服务器机柜、NAS 阵列等内容，都不禁心生羡慕。2023年新家入住后，我对家庭网络的改造断断续续持续了两年。到了2025年，终于是时候对这段历程做一些总结了。&lt;/p&gt;</description>
     </item>
