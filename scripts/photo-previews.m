@@ -16,6 +16,26 @@ static BOOL hasMap(NSURL *file, CFStringRef kind) {
     return [map[(__bridge NSString *)kCGImageAuxiliaryDataInfoData] length] > 0;
 }
 
+// ImageIO also reports older Apple XMP gain maps as ISO. Browsers look for
+// the ISO 21496-1 APP2 declaration in the primary JPEG before decoding the map.
+static BOOL declaresISOGainMap(NSURL *file) {
+    NSData *jpeg = [NSData dataWithContentsOfURL:file options:NSDataReadingMappedIfSafe error:nil];
+    const uint8_t *bytes = jpeg.bytes;
+    static const char identifier[] = "urn:iso:std:iso:ts:21496:-1";
+    if (jpeg.length < 2 || bytes[0] != 0xff || bytes[1] != 0xd8) return NO;
+    for (NSUInteger i = 2; i + 4 <= jpeg.length; ) {
+        if (bytes[i] != 0xff) return NO;
+        uint8_t marker = bytes[i + 1];
+        if (marker == 0xda || marker == 0xd9) break;
+        NSUInteger length = (bytes[i + 2] << 8) | bytes[i + 3];
+        if (length < 2 || length > jpeg.length - i - 2) return NO;
+        if (marker == 0xe2 && length >= 2 + sizeof(identifier) + 4 &&
+            memcmp(bytes + i + 4, identifier, sizeof(identifier)) == 0) return YES;
+        i += 2 + length;
+    }
+    return NO;
+}
+
 static CIImage *resize(CIImage *image, CGFloat scale, CGRect bounds) {
     CIImage *scaled = [image imageByApplyingFilter:@"CILanczosScaleTransform" withInputParameters:@{
         kCIInputScaleKey: @(scale), kCIInputAspectRatioKey: @1
@@ -58,9 +78,10 @@ int main(int argc, const char **argv) {
             BOOL saved = png
                 ? [context writePNGRepresentationOfImage:preview toURL:output format:kCIFormatRGBA8 colorSpace:color options:@{} error:&error]
                 : [context writeJPEGRepresentationOfImage:preview toURL:output colorSpace:color options:options error:&error];
-            if (!saved || (hdr && (!hasMap(output, kCGImageAuxiliaryDataTypeISOGainMap) ||
+            if (!saved || (hdr && (!declaresISOGainMap(output) ||
+                                   !hasMap(output, kCGImageAuxiliaryDataTypeISOGainMap) ||
                                    readPhoto(output, YES).contentHeadroom <= 1))) {
-                NSLog(@"Cannot write verified preview of %@ at %lu px: %@", input.path, (unsigned long)edge, error);
+                NSLog(@"Preview write or HDR verification failed for %@ at %lu px (HDR requires an ISO 21496-1 JPEG): %@", input.path, (unsigned long)edge, error);
                 return 1;
             }
             [variants addObject:@{@"file":name, @"width":@((NSUInteger)bounds.size.width)}];
