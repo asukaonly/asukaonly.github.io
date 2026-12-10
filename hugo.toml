@@ -12,3 +12,12 @@ buildExpired = false
 
 [markup.goldmark.renderer]
 unsafe = true
+
+# Make static files readable as resources for dimensions, keeping their public URLs.
+[[module.mounts]]
+source = 'assets'
+target = 'assets'
+
+[[module.mounts]]
+source = 'static'
+target = 'assets/_static'

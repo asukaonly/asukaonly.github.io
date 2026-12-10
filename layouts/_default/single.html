@@ -53,6 +53,12 @@
     {{- $player := resources.Get "js/live-photo.js" | minify | fingerprint }}
     <script defer src="{{ $player.RelPermalink }}"></script>
     {{- end }}
+    <dialog class="photo-viewer" aria-label="查看原图">
+        <button type="button" class="photo-viewer-close" aria-label="关闭大图" autofocus>×</button>
+        <img alt="">
+    </dialog>
+    {{- $viewer := resources.Get "js/photo-viewer.js" | minify | fingerprint }}
+    <script type="module" src="{{ $viewer.RelPermalink }}"></script>
     {{- partial "mermaid.html" . }}
     <footer class="post-footer">
         {{- $tags := .Language.Params.Taxonomies.tag | default "tags" }}

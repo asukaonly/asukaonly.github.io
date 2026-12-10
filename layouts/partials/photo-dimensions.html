@@ -1,0 +1,28 @@
+{{- $size := dict -}}
+{{- $image := .resource -}}
+{{- if not $image -}}
+    {{- $url := (urls.Parse .page.Permalink).ResolveReference (urls.Parse .src) -}}
+    {{- $base := urls.Parse site.BaseURL -}}
+    {{- if and (eq $url.Host $base.Host) (in (slice "http" "https") $url.Scheme) -}}
+        {{- $local := strings.TrimPrefix $base.Path $url.Path -}}
+        {{- $image = resources.Get (path.Join "_static" $local) -}}
+    {{- end -}}
+{{- end -}}
+{{- with $image -}}
+    {{- with (try .Width).Value -}}
+        {{- $width := . -}}
+        {{- $height := $image.Height -}}
+        {{- $orientation := 1 -}}
+        {{- if ge hugo.Version "0.155.3" -}}
+            {{- with $image.Meta }}{{ $orientation = .Orientation }}{{ end -}}
+        {{- else -}}
+            {{- with $image.Exif }}{{ $orientation = int (.Tags.Orientation | default 1) }}{{ end -}}
+        {{- end -}}
+        {{- if in (slice 5 6 7 8) $orientation -}}
+            {{- $size = dict "width" $height "height" $width -}}
+        {{- else -}}
+            {{- $size = dict "width" $width "height" $height -}}
+        {{- end -}}
+    {{- end -}}
+{{- end -}}
+{{- return $size -}}

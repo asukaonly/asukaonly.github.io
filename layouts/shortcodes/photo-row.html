@@ -1,4 +1,4 @@
-<div class="photo-row"{{ with .Get "layout" }} data-layout="{{ . }}"{{ end }}>
+<div class="photo-row"{{ with .Get "layout" }} data-layout="{{ . }}"{{ if eq . "scroll" }} role="region" aria-label="可横向滚动的照片组" tabindex="0"{{ end }}{{ end }}>
     {{- range split (trim .Inner "\r\n") "\n" }}
         {{- with strings.TrimSpace . }}
             <div>{{ $.Page.RenderString (dict "display" "inline") . }}</div>

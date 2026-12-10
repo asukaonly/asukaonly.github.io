@@ -1,34 +1,55 @@
 .post-content .photo-row {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, clamp(9rem, 28%, 13rem)), 1fr));
-    gap: clamp(6px, 1vw, 12px);
+    --photo-gap: clamp(6px, 1vw, 12px);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: var(--photo-gap);
     margin-bottom: var(--content-gap);
+}
+
+.photo-row > div {
+    --photo-ratio: 1;
+    /* Use weights above one so even two tall portraits fill the row. */
+    flex: calc(100 * var(--photo-ratio)) 1 calc(var(--photo-ratio) * clamp(7rem, 22%, 12rem));
+    min-width: 0;
+}
+
+.post-content .photo-row:has(> :nth-child(2):last-child) {
+    flex-wrap: nowrap;
+}
+
+.post-content .photo-row[data-layout="scroll"] {
+    --peek: clamp(12px, 4%, 40px);
+    --pair-spacing: calc(2 * var(--photo-gap) + var(--peek));
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+}
+
+.photo-row[data-layout="scroll"]:has(> :nth-child(2):last-child) {
+    --pair-spacing: var(--photo-gap);
+}
+
+.photo-row[data-layout="scroll"]:has(> :nth-child(2)) > div {
+    flex: 0 0 calc(var(--strip-height, (100% - var(--pair-spacing)) / 2) * var(--photo-ratio));
+}
+
+.photo-row[data-layout="scroll"] .live-photo > button {
+    touch-action: pan-x pan-y pinch-zoom;
+}
+
+.post-content .photo-row :is(.post-photo, .photo-original, .live-photo, img) {
+    width: 100%;
 }
 
 .post-content .photo-row img {
     display: block;
-    width: 100%;
     height: auto;
-    aspect-ratio: 4 / 3;
-    object-fit: cover;
     margin: 0;
 }
 
-/* A 3:2 landscape and a 2:3 portrait are equally tall at a 9:4 width ratio. */
-.photo-row[data-layout="wide-left"]:has(> :last-child:nth-child(2)) {
-    grid-template-columns: minmax(0, 9fr) minmax(0, 4fr);
-}
-
-.photo-row[data-layout="wide-right"]:has(> :last-child:nth-child(2)) {
-    grid-template-columns: minmax(0, 4fr) minmax(0, 9fr);
-}
-
-.photo-row[data-layout="wide-left"] > :first-child:nth-last-child(2) img,
-.photo-row[data-layout="wide-right"] > :nth-child(2):last-child img {
-    aspect-ratio: 3 / 2;
-}
-
-.photo-row[data-layout="wide-left"] > :nth-child(2):last-child img,
-.photo-row[data-layout="wide-right"] > :first-child:nth-last-child(2) img {
-    aspect-ratio: 2 / 3;
+/* Hint at the wider side until the photos load and supply their own ratios. */
+.photo-row[data-layout="wide-left"] > :first-child:nth-last-child(2),
+.photo-row[data-layout="wide-right"] > :nth-child(2):last-child {
+    --photo-ratio: 2.25;
 }

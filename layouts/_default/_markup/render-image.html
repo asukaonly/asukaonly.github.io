@@ -1,0 +1,25 @@
+{{- $u := urls.Parse .Destination -}}
+{{- $src := $u.String -}}
+{{- $resource := false -}}
+{{- if not (or $u.IsAbs $u.Host) -}}
+    {{- $path := strings.TrimPrefix "./" $u.Path -}}
+    {{- $resource = or (.PageInner.Resources.Get $path) (resources.Get $path) -}}
+    {{- with $resource -}}
+        {{- $src = .RelPermalink -}}
+        {{- with $u.RawQuery }}{{ $src = printf "%s?%s" $src . }}{{ end -}}
+        {{- with $u.Fragment }}{{ $src = printf "%s#%s" $src . }}{{ end -}}
+    {{- end -}}
+{{- end -}}
+{{- $attrs := merge .Attributes (dict "alt" .PlainText "src" $src "title" .Title "loading" "lazy") -}}
+{{- if not (or $attrs.width $attrs.height) -}}
+    {{- $attrs = merge $attrs (partial "photo-dimensions.html" (dict "page" .PageInner "src" $src "resource" $resource)) -}}
+{{- end -}}
+{{- $caption := "" -}}
+{{- if .IsBlock }}{{ $caption = or .Title .PlainText }}{{ end -}}
+{{- /* A standalone image may also be the content of a Markdown link inside a paragraph. */ -}}
+{{- if $caption }}<span class="post-photo" role="figure">{{ end -}}
+<img
+    {{- range $name, $value := $attrs -}}
+        {{- if or $value (eq $name "alt") }} {{ printf "%s=%q" $name ($value | string | htmlEscape) | safeHTMLAttr }}{{ end -}}
+    {{- end -}}>
+{{- with $caption }}<span class="photo-caption">{{ . }}</span></span>{{ end -}}

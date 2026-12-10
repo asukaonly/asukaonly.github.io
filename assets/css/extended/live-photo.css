@@ -24,7 +24,7 @@
 }
 
 .live-photo > video {
-    object-fit: cover;
+    object-fit: contain;
     visibility: hidden;
 }
 
@@ -57,4 +57,16 @@
 
 .live-photo.is-playing > button > span {
     opacity: 0;
+}
+
+.post-content .live-photo-original {
+    position: absolute;
+    bottom: 8px;
+    right: 8px;
+    padding: 4px 10px;
+    border-radius: 1em;
+    background: rgb(0 0 0 / 70%);
+    color: white;
+    box-shadow: none;
+    font-size: 0.75rem;
 }

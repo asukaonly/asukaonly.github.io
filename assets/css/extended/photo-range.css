@@ -2,12 +2,12 @@
     display: none;
 }
 
-.photo-range ~ .post-content :is(img, .live-photo video) {
-    dynamic-range-limit: no-limit;
+.post-single:has(> .photo-range) > :is(.entry-cover, .post-content, .photo-viewer) :is(img, .live-photo video) {
+    dynamic-range-limit: var(--photo-range-limit, no-limit);
 }
 
-.photo-range:has(input[value="sdr"]:checked) ~ .post-content :is(img, .live-photo video) {
-    dynamic-range-limit: standard;
+.post-single:has(> .photo-range input[value="sdr"]:checked) {
+    --photo-range-limit: standard;
 }
 
 @supports (dynamic-range-limit: standard) and (dynamic-range-limit: no-limit) and selector(:has(*)) {

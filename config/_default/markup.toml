@@ -1,6 +1,9 @@
 [goldmark.renderer]
 unsafe = true
 
+[goldmark.parser]
+wrapStandAloneImageWithinParagraph = false
+
 [highlight]
 noClasses = false
 guessSyntax = true

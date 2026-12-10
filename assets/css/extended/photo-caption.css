@@ -1,0 +1,32 @@
+.post-content img[width][height] {
+    height: auto;
+}
+
+.post-content .post-photo {
+    display: block;
+    width: fit-content;
+    max-width: 100%;
+    margin-bottom: var(--content-gap);
+}
+
+.post-photo:has(img[src*="#center"]) {
+    margin-inline: auto;
+}
+
+.post-content .post-photo img,
+.post-content .post-photo .live-photo,
+.post-content .photo-row .post-photo {
+    margin: 0;
+}
+
+.post-content .post-photo > .photo-caption {
+    display: block;
+    contain: inline-size;
+    margin: 6px 0 0;
+    color: var(--secondary);
+    font-size: 0.875rem;
+    font-weight: normal;
+    line-height: 1.5;
+    text-align: center;
+    overflow-wrap: anywhere;
+}
