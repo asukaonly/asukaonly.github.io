@@ -8,7 +8,7 @@ on:
 
 jobs:
   deploy:
-    runs-on: ubuntu-22.04
+    runs-on: macos-26
     concurrency:
       group: ${{ github.workflow }}-${{ github.ref }}
     steps:
@@ -22,8 +22,30 @@ jobs:
         with:
           hugo-version: "latest"
 
+      - name: Prepare HDR previews and stage media
+        run: python3 scripts/prepare-media.py --stage "$RUNNER_TEMP/blog-media"
+
       - name: Build
+        env:
+          HUGO_PARAMS_MEDIABASEURL: ${{ vars.R2_PUBLIC_BASE_URL }}
         run: hugo --minify --gc
+
+      - name: Upload media to R2
+        if: github.event_name == 'push' && github.ref == 'refs/heads/master'
+        env:
+          AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          R2_ACCOUNT_ID: ${{ vars.R2_ACCOUNT_ID || secrets.R2_ACCOUNT_ID }}
+          R2_BUCKET_NAME: ${{ vars.R2_BUCKET_NAME || secrets.R2_BUCKET_NAME }}
+          AWS_DEFAULT_REGION: auto
+          AWS_REQUEST_CHECKSUM_CALCULATION: when_required
+          AWS_RESPONSE_CHECKSUM_VALIDATION: when_required
+        run: |
+          : "${AWS_ACCESS_KEY_ID:?Missing R2_ACCESS_KEY_ID}" "${AWS_SECRET_ACCESS_KEY:?Missing R2_SECRET_ACCESS_KEY}"
+          : "${R2_ACCOUNT_ID:?Missing R2_ACCOUNT_ID}" "${R2_BUCKET_NAME:?Missing R2_BUCKET_NAME}"
+          aws s3 sync "$RUNNER_TEMP/blog-media/media/" "s3://$R2_BUCKET_NAME/media/" \
+            --endpoint-url "https://$R2_ACCOUNT_ID.r2.cloudflarestorage.com" \
+            --size-only --cache-control "public,max-age=31536000,immutable" --only-show-errors
 
       - name: Deploy
         uses: peaceiris/actions-gh-pages@v3
@@ -31,3 +53,4 @@ jobs:
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
           publish_dir: ./public
+          exclude_assets: ${{ vars.R2_PUBLIC_BASE_URL && '.github,media/previews' || '.github' }}

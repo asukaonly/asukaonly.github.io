@@ -6,12 +6,15 @@
 {{- $photo := .Get "photo" -}}
 {{- $url := urls.Parse $photo -}}
 {{- $resource := and (not (or $url.IsAbs $url.Host (hasPrefix $url.Path "/"))) (.Page.Resources.Get $url.Path) -}}
-{{- $size := partial "photo-dimensions.html" (dict "page" .Page "src" $photo "resource" $resource) -}}
+{{- $media := partial "photo-media.html" $photo -}}
+{{- $video := .Get "video" -}}
+{{- with partial "photo-media.html" $video }}{{ $video = .original }}{{ end -}}
+{{- $size := or $media (partial "photo-dimensions.html" (dict "page" .Page "src" $photo "resource" $resource)) -}}
 {{- if $caption }}<figure class="post-photo">{{ end -}}
 <span class="live-photo">
-    <img src="{{ $photo }}" alt="{{ $alt }}" loading="lazy"{{ with $size }} width="{{ .width }}" height="{{ .height }}"{{ end }}>
-    {{- with .Get "video" }}<video data-src="{{ . }}" muted playsinline preload="none" aria-hidden="true"></video>{{ end -}}
+    <img src="{{ $media.src | default $photo }}" alt="{{ $alt }}" loading="lazy"{{ with $media }} srcset="{{ .srcset | safeHTMLAttr }}" sizes="auto, (max-width: 1000px) 100vw, 1000px"{{ end }}{{ with $size }} width="{{ .width }}" height="{{ .height }}"{{ end }}>
+    <video data-src="{{ $video }}" muted playsinline preload="none" aria-hidden="true"></video>
     <button type="button" hidden title="{{ with $alt }}{{ . }} · {{ end }}按住播放实况照片" aria-label="播放实况照片{{ with $alt }}：{{ . }}{{ end }}"><span>按住播放</span></button>
-    {{- with .Get "photo" }}<a class="live-photo-original" href="{{ . }}" title="{{ with $alt }}{{ . }} · {{ end }}点击查看大图">查看原图</a>{{ end -}}
+    <a class="live-photo-original" href="{{ $media.original | default $photo }}" title="{{ with $alt }}{{ . }} · {{ end }}点击查看大图">查看原图</a>
 </span>
 {{- with $caption }}<figcaption class="photo-caption">{{ . }}</figcaption></figure>{{ end -}}

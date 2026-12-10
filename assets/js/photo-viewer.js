@@ -50,7 +50,7 @@ for (const image of article.querySelectorAll(".entry-cover img, .post-content im
     if (image.closest("a, button, .live-photo") || image.matches(".in-text")) continue;
     const link = document.createElement("a");
     link.className = "photo-original";
-    link.href = image.src;
+    link.href = image.dataset.original || image.src;
     link.title = image.alt ? image.alt + " · 点击查看大图" : "点击查看大图";
     link.setAttribute("aria-label", image.alt ? "查看原图：" + image.alt : "查看原图");
     const media = image.closest("picture") || image;

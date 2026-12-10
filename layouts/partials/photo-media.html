@@ -1,0 +1,20 @@
+{{- /* Look up generated media by the existing Markdown URL. Other URLs pass through. */ -}}
+{{- $result := dict -}}
+{{- $url := urls.Parse . -}}
+{{- if not (or $url.IsAbs $url.Host) -}}
+  {{- with index (site.Data.generated_media | default dict) $url.Path -}}
+    {{- $base := strings.TrimSuffix "/" (site.Params.mediaBaseURL | default "") -}}
+    {{- if hugo.IsServer }}{{ $base = "" }}{{ end -}}
+    {{- $original := $url.String -}}
+    {{- if $base }}{{ $original = print $base .original }}{{ end -}}
+    {{- $result = dict "original" $original -}}
+    {{- with .variants -}}
+      {{- $candidates := slice -}}
+      {{- range . }}{{ $candidates = $candidates | append (printf "%s%s %dw" $base .src (int .width)) }}{{ end -}}
+      {{- $result = merge $result (dict "src" (print $base (index . 0).src) "srcset" (delimit $candidates ", ")) -}}
+    {{- end -}}
+    {{- with .width }}{{ $result = merge $result (dict "width" .) }}{{ end -}}
+    {{- with .height }}{{ $result = merge $result (dict "height" .) }}{{ end -}}
+  {{- end -}}
+{{- end -}}
+{{- return $result -}}

@@ -3,3 +3,5 @@ resources/
 .vscode/
 
 .DS_Store
+/static/media/previews/
+/data/generated_media.json

@@ -1,4 +1,5 @@
 env = "production"
+mediaBaseURL = ""
 
 author = "luyanliang"
 
