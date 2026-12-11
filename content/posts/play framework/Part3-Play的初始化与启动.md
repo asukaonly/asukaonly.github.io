@@ -14,7 +14,7 @@ slug = 'Part3'
 
 无论是Server还是ServletWrapper方式运行，在他们的入口中都会运行Play.init()来对Play类进行初始化。那在解析初始化之前，我们先来看看Play类是做什么的，它里面有什么重要的方法。
 首先要明确的一点是，Play类是整个Play framework框架的管理、配置中心，它存放了大部分框架需要的成员变量，例如id,配置信息,所有加载的class,使用的插件管理器等等。下图就是Play类中的方法列表。
-![Play类的方法列表](https://s1.ax1x.com/2018/02/01/9FqoHU.png)
+![Play类的方法列表](/img/play-framework/play-methods.png)
 这其中加注释的几个方法是比较重要的，我们下面便来从init开始一点点剖析Play类中的各个方法。
 
 # Play的初始化

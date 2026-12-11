@@ -16,6 +16,7 @@ MANIFEST = ROOT / "data/generated_media.json"
 ENCODER = ROOT / "scripts/photo-previews.m"
 PHOTOS = {".jpg", ".jpeg", ".png"}
 VIDEOS = {".mp4", ".mov", ".m4v", ".webm"}
+MEDIA = PHOTOS | VIDEOS | {".avif", ".gif", ".svg", ".webp", ".ico"}
 
 
 def fingerprint(path):
@@ -71,33 +72,35 @@ def main():
                         "-framework", "CoreImage", "-framework", "ImageIO", "-framework", "CoreGraphics",
                         str(ENCODER), "-o", str(encoder)], check=True)
         recipe = fingerprint(ENCODER)
-        for album in albums:
-            folder = STATIC / "img" / album
+        gallery_dirs = {STATIC / "img" / album for album in albums}
+        for folder in gallery_dirs:
             if not folder.is_dir():
                 raise FileNotFoundError(folder)
-            for source in sorted(folder.rglob("*")):
-                ext = source.suffix.lower()
-                if ext not in PHOTOS | VIDEOS or not source.is_file():
-                    continue
-                digest = fingerprint(source)
-                url = "/" + source.relative_to(STATIC).as_posix()
-                entry = {}
-                if ext in PHOTOS:
-                    key = f"{recipe}-{digest}"
-                    entry = make_previews(source, key, encoder, previous.get(url))
-                entry["original"] = f"/media/originals/{digest}{ext}"
-                media[url] = entry
-                if args.stage:
-                    stage(source, args.stage / entry["original"].lstrip("/"))
-                    for variant in entry.get("variants", []):
-                        path = variant["src"].lstrip("/")
-                        stage(STATIC / path, args.stage / path)
+        # Include site icons and older illustrations, leaving generated previews out of the inputs.
+        previews = STATIC / "media/previews"
+        for source in sorted(STATIC.rglob("*")):
+            ext = source.suffix.lower()
+            if ext not in MEDIA or previews in source.parents or not source.is_file():
+                continue
+            digest = fingerprint(source)
+            url = "/" + source.relative_to(STATIC).as_posix()
+            entry = {}
+            if ext in PHOTOS and gallery_dirs.intersection(source.parents):
+                key = f"{recipe}-{digest}"
+                entry = make_previews(source, key, encoder, previous.get(url))
+            entry["original"] = f"/media/originals/{digest}{ext}"
+            media[url] = entry
+            if args.stage:
+                stage(source, args.stage / entry["original"].lstrip("/"))
+                for variant in entry.get("variants", []):
+                    path = variant["src"].lstrip("/")
+                    stage(STATIC / path, args.stage / path)
     # A failed conversion must never leave Hugo with a half-written manifest.
     with tempfile.NamedTemporaryFile(mode="w", dir=MANIFEST.parent, delete=False) as output:
         json.dump(media, output, indent=2, ensure_ascii=False, sort_keys=True)
         output.write("\n")
     os.replace(output.name, MANIFEST)
-    print(f"Prepared {len(media)} media files from {len(albums)} album(s).")
+    print(f"Prepared {len(media)} media files ({len(albums)} preview album(s)).")
 
 
 if __name__ == "__main__":

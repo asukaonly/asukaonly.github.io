@@ -240,7 +240,7 @@ SslHttpServerPipelineFactory是https使用的管道工厂类，他除了添加�
 
 PlayHandler的作用是解析http request的类型，然后根据不同类型来进行不同的处理，由于PlayHandler内处理的东西较多，这里先附上一张大体流程图以供读者参考
 
-![PlayHandle流程图](https://s1.ax1x.com/2018/01/16/pdfssg.jpg)
+[PlayHandle 流程图（原图已失效）](https://s1.ax1x.com/2018/01/16/pdfssg.jpg)
 
 ### messageReceived
 

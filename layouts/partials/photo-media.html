@@ -13,11 +13,11 @@
     {{- if hugo.IsServer }}{{ $base = "" }}{{ end -}}
     {{- $original := $url.String -}}
     {{- if $base }}{{ $original = print $base .original }}{{ end -}}
-    {{- $result = dict "original" $original -}}
+    {{- $result = dict "original" $original "src" $original -}}
     {{- with .variants -}}
       {{- $candidates := slice -}}
       {{- range . }}{{ $candidates = $candidates | append (printf "%s%s %dw" $base .src (int .width)) }}{{ end -}}
-      {{- $result = merge $result (dict "src" (print $base (index . 0).src) "srcset" (delimit $candidates ", ")) -}}
+      {{- $result = dict "original" $original "src" (print $base (index . 0).src) "srcset" (delimit $candidates ", ") -}}
     {{- end -}}
     {{- with .width }}{{ $result = merge $result (dict "width" .) }}{{ end -}}
     {{- with .height }}{{ $result = merge $result (dict "height" .) }}{{ end -}}

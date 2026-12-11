@@ -12,9 +12,9 @@
 {{- end -}}
 {{- $attrs := merge .Attributes (dict "alt" .PlainText "src" $src "title" .Title "loading" "lazy") -}}
 {{- with partial "photo-media.html" $src -}}
-    {{- $attrs = merge $attrs (dict "src" .src "srcset" .srcset "data-original" .original
-        "sizes" "auto, (max-width: 1000px) 100vw, 1000px") -}}
-    {{- if not (or $attrs.width $attrs.height) }}{{ $attrs = merge $attrs (dict "width" .width "height" .height) }}{{ end -}}
+    {{- $attrs = merge $attrs (dict "src" .src "data-original" .original) -}}
+    {{- with .srcset }}{{ $attrs = merge $attrs (dict "srcset" . "sizes" "auto, (max-width: 1000px) 100vw, 1000px") }}{{ end -}}
+    {{- if and .width .height (not (or $attrs.width $attrs.height)) }}{{ $attrs = merge $attrs (dict "width" .width "height" .height) }}{{ end -}}
 {{- end -}}
 {{- if not (or $attrs.width $attrs.height) -}}
     {{- $attrs = merge $attrs (partial "photo-dimensions.html" (dict "page" .PageInner "src" $src "resource" $resource)) -}}

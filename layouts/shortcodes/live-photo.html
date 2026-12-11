@@ -9,10 +9,10 @@
 {{- $media := partial "photo-media.html" $photo -}}
 {{- $video := .Get "video" -}}
 {{- with partial "photo-media.html" $video }}{{ $video = .original }}{{ end -}}
-{{- $size := or $media (partial "photo-dimensions.html" (dict "page" .Page "src" $photo "resource" $resource)) -}}
+{{- $size := or (and $media.width $media) (partial "photo-dimensions.html" (dict "page" .Page "src" $photo "resource" $resource)) -}}
 {{- if $caption }}<figure class="post-photo">{{ end -}}
 <span class="live-photo">
-    <img src="{{ $media.src | default $photo }}" alt="{{ $alt }}" loading="lazy"{{ with $media }} srcset="{{ .srcset | safeHTMLAttr }}" sizes="auto, (max-width: 1000px) 100vw, 1000px"{{ end }}{{ with $size }} width="{{ .width }}" height="{{ .height }}"{{ end }}>
+    <img src="{{ $media.src | default $photo }}" alt="{{ $alt }}" loading="lazy"{{ with $media.srcset }} srcset="{{ . | safeHTMLAttr }}" sizes="auto, (max-width: 1000px) 100vw, 1000px"{{ end }}{{ with $size }} width="{{ .width }}" height="{{ .height }}"{{ end }}>
     <video data-src="{{ $video }}" muted playsinline preload="none" aria-hidden="true"></video>
     <button type="button" hidden title="{{ with $alt }}{{ . }} · {{ end }}按住播放实况照片" aria-label="播放实况照片{{ with $alt }}：{{ . }}{{ end }}"><span>按住播放</span></button>
     <a class="live-photo-original" href="{{ $media.original | default $photo }}" title="{{ with $alt }}{{ . }} · {{ end }}点击查看大图">查看原图</a>

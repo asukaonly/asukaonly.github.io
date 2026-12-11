@@ -47,14 +47,15 @@ jobs:
             --endpoint-url "https://$R2_ACCOUNT_ID.r2.cloudflarestorage.com" \
             --size-only --cache-control "public,max-age=31536000,immutable" --only-show-errors
 
+      - name: Prepare Pages with R2 media URLs
+        if: github.ref == 'refs/heads/master'
+        env:
+          R2_PUBLIC_BASE_URL: ${{ vars.R2_PUBLIC_BASE_URL }}
+        run: python3 scripts/prepare-pages.py public "$R2_PUBLIC_BASE_URL"
+
       - name: Deploy
         uses: peaceiris/actions-gh-pages@v3
         if: github.ref == 'refs/heads/master'
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
           publish_dir: ./public
-          # These new album originals are served by R2; keep the older Pages image URLs.
-          exclude_assets: >-
-            ${{ vars.R2_PUBLIC_BASE_URL &&
-                '.github,media/previews,img/2026-kyoto/11-29/*.jpg,img/2026-kyoto/11-29/*.png,img/2026-kyoto/11-30/*.jpg,img/2026-kyoto/11-30/*.png'
-                || '.github' }}

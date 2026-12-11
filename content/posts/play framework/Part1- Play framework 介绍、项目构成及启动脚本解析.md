@@ -28,7 +28,7 @@ Play framework是个轻量级的RESTful框架，致力于让java程序员实现�
 play framework的初始化非常简单，只要下载了play的软件包后，在命令行中运行play new xxx即可初始化一个项目。
 自动生成的项目结构如下：
 
-![play项目结构](https://i.loli.net/2018/01/08/5a53879bec91f.png)
+![play项目结构](/img/play-framework/project-structure.png)
 
 运行play程序也非常简单，在项目目录下使用
 ```bash
@@ -46,7 +46,7 @@ play run
 
 play的启动脚本是使用python编写的，脚本的入口为play软件包根目录下的play文件,下面我们将从play这个脚本的主入口开始分析。
 
-![play项目结构](https://i.loli.net/2018/01/08/5a5386dfdfdb6.png)
+![play项目结构](/img/play-framework/package-files.png)
 
 
 ## play脚本解析

@@ -34,8 +34,8 @@
 
     {{- if $media }}
         <img loading="{{ $loading }}" {{ if $.IsSingle }}fetchpriority="high"{{ end }}
-            src="{{ $media.src }}" srcset="{{ $media.srcset | safeHTMLAttr }}"
-            sizes="(max-width: 1000px) 100vw, 1000px" width="{{ $media.width }}" height="{{ $media.height }}"
+            src="{{ $media.src }}"{{ with $media.srcset }} srcset="{{ . | safeHTMLAttr }}" sizes="(max-width: 1000px) 100vw, 1000px"{{ end }}
+            {{ with $media.width }}width="{{ . }}"{{ end }} {{ with $media.height }}height="{{ . }}"{{ end }}
             data-original="{{ $media.original }}" alt="{{ $alt }}">
     {{- else if and $cover (in $processableFormats $cover.MediaType.SubType) $responsiveImages $prod }}
         <img loading="{{ $loading }}"
