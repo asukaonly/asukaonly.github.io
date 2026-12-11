@@ -53,4 +53,8 @@ jobs:
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
           publish_dir: ./public
-          exclude_assets: ${{ vars.R2_PUBLIC_BASE_URL && '.github,media/previews' || '.github' }}
+          # These new album originals are served by R2; keep the older Pages image URLs.
+          exclude_assets: >-
+            ${{ vars.R2_PUBLIC_BASE_URL &&
+                '.github,media/previews,img/2026-kyoto/11-29/*.jpg,img/2026-kyoto/11-29/*.png,img/2026-kyoto/11-30/*.jpg,img/2026-kyoto/11-30/*.png'
+                || '.github' }}
