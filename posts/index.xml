@@ -6,15 +6,15 @@
     <description>Recent content in Posts on 404 NOT FOUND</description>
     <image>
       <title>404 NOT FOUND</title>
-      <url>https://yanliang.life/avatar.png</url>
-      <link>https://yanliang.life/avatar.png</link>
+      <url>https://img.yanliang.life/media/originals/11179216e23c756759eaa46b.png</url>
+      <link>https://img.yanliang.life/media/originals/11179216e23c756759eaa46b.png</link>
     </image>
     <generator>Hugo -- 0.172.0</generator>
     <language>zh-cn</language>
     <lastBuildDate>Sat, 05 Dec 2026 11:04:23 +0000</lastBuildDate>
     <atom:link href="https://yanliang.life/posts/index.xml" rel="self" type="application/rss+xml" />
     <item>
-      <title>26年秋京都红叶旅行</title>
+      <title>2026年秋京都红叶旅行</title>
       <link>https://yanliang.life/posts/personal/26%E5%B9%B4%E7%A7%8B%E4%BA%AC%E9%83%BD%E7%BA%A2%E5%8F%B6/</link>
       <pubDate>Sat, 05 Dec 2026 11:04:23 +0000</pubDate>
       <guid>https://yanliang.life/posts/personal/26%E5%B9%B4%E7%A7%8B%E4%BA%AC%E9%83%BD%E7%BA%A2%E5%8F%B6/</guid>
@@ -67,7 +67,7 @@
 &lt;h1 id=&#34;play类&#34;&gt;Play类&lt;/h1&gt;
 &lt;p&gt;无论是Server还是ServletWrapper方式运行，在他们的入口中都会运行Play.init()来对Play类进行初始化。那在解析初始化之前，我们先来看看Play类是做什么的，它里面有什么重要的方法。
 首先要明确的一点是，Play类是整个Play framework框架的管理、配置中心，它存放了大部分框架需要的成员变量，例如id,配置信息,所有加载的class,使用的插件管理器等等。下图就是Play类中的方法列表。
-&lt;img alt=&#34;Play类的方法列表&#34; loading=&#34;lazy&#34; src=&#34;https://s1.ax1x.com/2018/02/01/9FqoHU.png&#34;&gt;
+&lt;img alt=&#34;Play类的方法列表&#34; data-original=&#34;https://img.yanliang.life/media/originals/9eb628318d77c5771f4b1285.png&#34; height=&#34;422&#34; loading=&#34;lazy&#34; src=&#34;https://img.yanliang.life/media/originals/9eb628318d77c5771f4b1285.png&#34; width=&#34;324&#34;&gt;
 这其中加注释的几个方法是比较重要的，我们下面便来从init开始一点点剖析Play类中的各个方法。&lt;/p&gt;</description>
     </item>
     <item>
